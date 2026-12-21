@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: "./tests/e2e",
   outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR ?? "./tmp/playwright-results",
   use: { baseURL: "http://127.0.0.1:3000", trace: "retain-on-failure" },
-  webServer: {
+  webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
     command: "node node_modules/next/dist/bin/next dev --turbopack --hostname 127.0.0.1",
     url: "http://127.0.0.1:3000",
     gracefulShutdown: { signal: "SIGINT", timeout: 1000 },

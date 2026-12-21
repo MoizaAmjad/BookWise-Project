@@ -34,6 +34,10 @@ M2 adds customer registration, email verification, credential sign-in, customer/
 
 Run `npm run test:db` for the M1 and M2 database integrity gates after configuring `.env.test.local`. The M2 browser gate checks auth page rendering, guest redirects, customer sign-in, and role enforcement when the isolated test database is configured.
 
+## M3 public website
+
+M3 adds database-backed home, service catalogue and details, stylist list and profiles, salon contact hours, policies, gallery and FAQ routes, plus sitemap and robots metadata. Public service and stylist queries exclude inactive records. Service links carry the selected service into `/book`; M5 expands that entry page into the full booking flow. The public browser gate checks seeded catalogue data, category filtering, service selection and mobile/tablet/desktop layouts.
+
 ## Configuration needed for later modules
 
 - PostgreSQL `DATABASE_URL` for schema, availability and booking modules.
