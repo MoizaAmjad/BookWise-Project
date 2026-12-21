@@ -9,8 +9,14 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:db": "node --env-file-if-exists=.env.test.local node_modules/vitest/vitest.mjs run src/lib/database/m1.integration.test.ts",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:generate": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js generate",
+    "db:migrate": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js migrate deploy",
+    "db:migrate:test": "node --env-file-if-exists=.env.test.local node_modules/prisma/build/index.js migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env.local prisma/seed.mjs",
+    "db:seed:test": "node --env-file-if-exists=.env.test.local prisma/seed.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
@@ -21,16 +27,22 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0",
     "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^22.19.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-config-next": "^15.5.9",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4.1.17",
     "typescript": "^5.9.3",
     "vitest": "^4.0.15"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true
   }
 }

@@ -8,6 +8,7 @@ tmp/
 .env
 .env.*
 !.env.example
+!.env.test.example
 *.log
 *.tsbuildinfo
 BookWise_Guide.pdf

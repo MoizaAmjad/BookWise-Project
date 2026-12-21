@@ -22,9 +22,16 @@ npm run test:e2e
 
 The M0 browser gate checks the 1280px home page, the 768px layout, the 375px navigation menu, and horizontal overflow. Each later module adds its own test gate and reruns earlier gates before work proceeds.
 
+## Database setup and M1 checks
+
+M1 uses PostgreSQL with Prisma. Run `npm run db:generate`, then `npm run db:migrate` and `npm run db:seed` for the development database in `.env.local`. The seed is repeatable and creates sample users, stylists, services, availability, and base salon settings. Seed accounts use disabled random credentials until M2 authentication is configured.
+
+Database integration tests only use `DATABASE_URL_TEST`. Copy `.env.test.example` to `.env.test.local`, point both database variables at a disposable database whose name contains `test`, then run `npm run db:migrate:test` twice, `npm run db:seed:test` twice, and `npm run test:db`. The test suite refuses a database name without `test` so it cannot run against the configured salon database by mistake. GitHub Actions provisions its own PostgreSQL service for these checks.
+
 ## Configuration needed for later modules
 
 - PostgreSQL `DATABASE_URL` for schema, availability and booking modules.
+- A separate disposable PostgreSQL `DATABASE_URL_TEST` for M1 database gates.
 - Private `AUTH_SECRET` for secure sessions.
 - `APP_URL`, salon `SALON_TIMEZONE` (defaults to `Asia/Karachi`) and `CURRENCY` (defaults to `PKR`).
 - A free tier transactional email provider and its API key for verification, reset and confirmation messages. These emails can print to the server console during local development.

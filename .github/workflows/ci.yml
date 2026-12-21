@@ -7,8 +7,23 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bookwise
+          POSTGRES_PASSWORD: bookwise
+          POSTGRES_DB: bookwise_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bookwise -d bookwise_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
-      DATABASE_URL: postgresql://test:test@127.0.0.1:5432/bookwise_test
+      DATABASE_URL: postgresql://bookwise:bookwise@127.0.0.1:5432/bookwise_test
+      DATABASE_URL_TEST: postgresql://bookwise:bookwise@127.0.0.1:5432/bookwise_test
       AUTH_SECRET: local-test-secret-with-at-least-32-characters
       APP_URL: http://127.0.0.1:3000
     steps:
@@ -16,10 +31,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run db:seed
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
+      - run: npm run test:db
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
