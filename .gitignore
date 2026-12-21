@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+tmp/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+BookWise_Guide.pdf
+BookWise – Software Requirements Specification (SRS).pdf
