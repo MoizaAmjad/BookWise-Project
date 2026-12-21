@@ -38,6 +38,10 @@ Run `npm run test:db` for the M1 and M2 database integrity gates after configuri
 
 M3 adds database-backed home, service catalogue and details, stylist list and profiles, salon contact hours, policies, gallery and FAQ routes, plus sitemap and robots metadata. Public service and stylist queries exclude inactive records. Service links carry the selected service into `/book`; M5 expands that entry page into the full booking flow. The public browser gate checks seeded catalogue data, category filtering, service selection and mobile/tablet/desktop layouts.
 
+## M4 availability and slot engine
+
+`GET /api/slots?service=<id>&staff=ANY|<id>&date=YYYY-MM-DD` and `GET /api/available-days?service=<id>&staff=ANY|<id>&month=YYYY-MM` use the salon timezone, opening hours, linked active stylists, weekly availability, approved time off, closures, pending/confirmed bookings, service duration, buffer, lead time and slot interval. `npm test` covers the pure slot rules and invalid API parameters; `npm run test:db` checks database-backed slot/day lookup on the isolated seeded database.
+
 ## Configuration needed for later modules
 
 - PostgreSQL `DATABASE_URL` for schema, availability and booking modules.
