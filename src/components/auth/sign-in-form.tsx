@@ -28,7 +28,9 @@ export function SignInForm() {
     const role = session?.user?.role ?? "CUSTOMER";
     const returnTo = new URLSearchParams(window.location.search).get("returnTo");
     const roleRoot = defaults[role];
-    const destination = returnTo?.startsWith(`${roleRoot}/`) || returnTo === roleRoot ? returnTo : roleRoot;
+    const allowedRoleRoute = returnTo === roleRoot || returnTo?.startsWith(`${roleRoot}/`);
+    const allowedBookingRoute = role === "CUSTOMER" && (returnTo === "/book" || returnTo?.startsWith("/book?"));
+    const destination = returnTo && (allowedRoleRoute || allowedBookingRoute) ? returnTo : roleRoot;
     window.location.assign(destination);
   }
 

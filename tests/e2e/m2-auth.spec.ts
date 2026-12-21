@@ -15,6 +15,8 @@ test("authentication pages render and protected pages return guests to sign in",
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/login\?returnTo=%2Fadmin$/);
+  const bookingResponse = await page.request.post("/api/bookings", { data: {} });
+  expect(bookingResponse.status()).toBe(401);
 });
 
 test("a customer can sign in and cannot enter the admin area", async ({ page }) => {

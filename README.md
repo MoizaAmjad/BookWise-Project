@@ -42,6 +42,10 @@ M3 adds database-backed home, service catalogue and details, stylist list and pr
 
 `GET /api/slots?service=<id>&staff=ANY|<id>&date=YYYY-MM-DD` and `GET /api/available-days?service=<id>&staff=ANY|<id>&month=YYYY-MM` use the salon timezone, opening hours, linked active stylists, weekly availability, approved time off, closures, pending/confirmed bookings, service duration, buffer, lead time and slot interval. `npm test` covers the pure slot rules and invalid API parameters; `npm run test:db` checks database-backed slot/day lookup on the isolated seeded database.
 
+## M5 customer booking
+
+The booking wizard uses only M4 API slots, keeps the selected service/stylist/time through sign-in, validates contact details with shared Zod schemas, and confirms pay-at-salon bookings on the server. The server reloads price and duration, rechecks availability, writes the booking and audit record in one transaction, and relies on the PostgreSQL overlap constraint for races. Confirmation includes a private `.ics` download. The DB gate exercises two-way and ten-way slot races; the browser gate covers the signed-in flow and calendar download.
+
 ## Configuration needed for later modules
 
 - PostgreSQL `DATABASE_URL` for schema, availability and booking modules.
