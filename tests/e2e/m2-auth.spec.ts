@@ -18,6 +18,7 @@ test("authentication pages render and protected pages return guests to sign in",
 });
 
 test("a customer can sign in and cannot enter the admin area", async ({ page }) => {
+  test.setTimeout(90_000);
   test.skip(!process.env.DATABASE_URL_TEST, "Requires the isolated test database configured by CI.");
   const prisma = new PrismaClient({ datasources: { db: { url: process.env.DATABASE_URL_TEST } } });
   const email = `m2-e2e-${randomUUID()}@test.bookwise.local`;

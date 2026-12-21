@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/e2e",
   outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR ?? "./tmp/playwright-results",
+  workers: process.env.CI ? 1 : undefined,
   use: { baseURL: "http://127.0.0.1:3000", trace: "retain-on-failure" },
   webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
     command: "node node_modules/next/dist/bin/next dev --turbopack --hostname 127.0.0.1",
