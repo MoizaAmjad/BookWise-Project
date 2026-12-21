@@ -28,6 +28,12 @@ M1 uses PostgreSQL with Prisma. Run `npm run db:generate`, then `npm run db:migr
 
 Database integration tests only use `DATABASE_URL_TEST`. Copy `.env.test.example` to `.env.test.local`, point both database variables at a disposable database whose name contains `test`, then run `npm run db:migrate:test` twice, `npm run db:seed:test` twice, and `npm run test:db`. The test suite refuses a database name without `test` so it cannot run against the configured salon database by mistake. GitHub Actions provisions its own PostgreSQL service for these checks.
 
+## M2 authentication
+
+M2 adds customer registration, email verification, credential sign-in, customer/stylist/admin role routes, password reset, hashed one-time tokens, and database-backed rate limits. Development email links are printed by the server; transactional delivery needs a provider integration. Seed accounts have randomized disabled passwords.
+
+Run `npm run test:db` for the M1 and M2 database integrity gates after configuring `.env.test.local`. The M2 browser gate checks auth page rendering, guest redirects, customer sign-in, and role enforcement when the isolated test database is configured.
+
 ## Configuration needed for later modules
 
 - PostgreSQL `DATABASE_URL` for schema, availability and booking modules.

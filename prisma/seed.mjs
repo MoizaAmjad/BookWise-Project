@@ -5,8 +5,8 @@ const prisma = new PrismaClient();
 
 function disabledSeedPasswordHash() {
   const salt = randomBytes(16);
-  const digest = scryptSync(randomBytes(32), salt, 64);
-  return `scrypt$${salt.toString("hex")}$${digest.toString("hex")}`;
+  const digest = scryptSync(randomBytes(32), salt, 64, { N: 16_384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+  return `scrypt$v1$16384$${salt.toString("hex")}$${digest.toString("hex")}`;
 }
 
 const stylists = [

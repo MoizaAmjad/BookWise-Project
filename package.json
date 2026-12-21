@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:db": "node --env-file-if-exists=.env.test.local node_modules/vitest/vitest.mjs run src/lib/database/m1.integration.test.ts",
+    "test:db": "node --env-file-if-exists=.env.test.local node_modules/vitest/vitest.mjs run src/lib/database/m1.integration.test.ts src/lib/security/m2.integration.test.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "db:generate": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js generate",
